@@ -1,19 +1,15 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\ParkingController;
+use App\Http\Controllers\Api\ParkingLotController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "api" middleware group. Make something great!
-|
-*/
+Route::get('/parking-lots', [ParkingLotController::class, 'index']);
+Route::post('/parking-lots', [ParkingLotController::class, 'store']);
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+Route::middleware('parking.lot')->group(function () {
+    Route::get('/parking-lots/{parkingLot}', [ParkingLotController::class, 'show']);
+    Route::post('/parking-lots/{parkingLot}/park', [ParkingController::class, 'park']);
+    Route::post('/parking-lots/{parkingLot}/unpark', [ParkingController::class, 'unpark']);
+    Route::get('/parking-lots/{parkingLot}/availability', [ParkingController::class, 'availability']);
 });

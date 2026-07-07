@@ -3,6 +3,7 @@
 namespace App\Exceptions;
 
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Http\JsonResponse;
 use Throwable;
 
 class Handler extends ExceptionHandler
@@ -25,6 +26,27 @@ class Handler extends ExceptionHandler
     {
         $this->reportable(function (Throwable $e) {
             //
+        });
+
+        $this->renderable(function (NoAvailableSpotException $e): JsonResponse {
+            return response()->json([
+                'message' => $e->getMessage(),
+                'error_code' => 'NO_AVAILABLE_SPOT',
+            ], 409);
+        });
+
+        $this->renderable(function (VehicleAlreadyParkedException $e): JsonResponse {
+            return response()->json([
+                'message' => $e->getMessage(),
+                'error_code' => 'VEHICLE_ALREADY_PARKED',
+            ], 409);
+        });
+
+        $this->renderable(function (VehicleNotParkedException $e): JsonResponse {
+            return response()->json([
+                'message' => $e->getMessage(),
+                'error_code' => 'VEHICLE_NOT_PARKED',
+            ], 404);
         });
     }
 }
